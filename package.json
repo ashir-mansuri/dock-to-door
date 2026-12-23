@@ -1,0 +1,30 @@
+{
+  "name": "dock-to-door",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Warehouse simulation for business and supply chain students, modelled on SAP EWM processes",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint .",
+    "test": "node --experimental-strip-types --test test/week.test.ts"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/oxlint-config": "^0.4.0",
+    "@oxlint/plugins": "1.99.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "oxlint": "1.99.0",
+    "tailwindcss": "^4.3.5",
+    "tsrs": "^7.1.0",
+    "vite": "^8.4.5"
+  }
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dock to Door: instructor guide</title>
+<style>
+  @page { size: Letter; margin: 0.8in; }
+  body { font: 11pt/1.45 Inter, "Segoe UI", Arial, sans-serif; color: #1d2d3e; }
+  h1 { font-size: 22pt; margin: 0 0 2pt; }
+  h2 { font-size: 14pt; margin: 18pt 0 5pt; break-after: avoid; }
+  p, ul, ol { margin: 0 0 7pt; }
+  li { margin-bottom: 2pt; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 9pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 8pt 4pt 0; border-bottom: 0.75pt solid #bcc3ca; font-size: 10.5pt; }
+  th { font-weight: 600; }
+  tr, .keep { break-inside: avoid; }
+  .lead { color: #556b82; }
+  .note { border-left: 3pt solid #e76500; padding-left: 9pt; }
+</style>
+</head>
+<body>
+<h1>Dock to Door: instructor guide</h1>
+<p class="lead">A warehouse simulation for business and supply chain students. Larkfield Supply Co., Kansas City, one working week.</p>
+<p class="note"><strong>Keep this guide away from students.</strong> It explains every hidden problem. The game itself has no link to it.</p>
+
+<h2>What students learn</h2>
+<ul>
+  <li>Follow goods through a warehouse with the documents of SAP Extended Warehouse Management.</li>
+  <li>Choose the right exception code, and see that the code decides who pays.</li>
+  <li>Explain why the system and the shelf drift apart, and find the cause of a gap instead of only correcting the number.</li>
+</ul>
+
+<h2>Before class</h2>
+<ol>
+  <li>Ask students to do the training and the quiz at home. Six short lessons, ten questions, eight correct answers to pass. The browser remembers the result, so they must use the same browser in class.</li>
+  <li>Choose a class number, such as 412. Everyone who types the same number gets the same quantities, bins and problems, so you can compare results. Without a number, every student gets a different week.</li>
+  <li>Use a laptop. A phone works, but the lists are wide.</li>
+</ol>
+
+<h2>Suggested timing for 75 minutes</h2>
+<p>These times are an estimate. No class has tested them yet. Progress is saved in the browser, so you can stop after any shift.</p>
+<table>
+  <tr><th style="width:18%">Shift</th><th style="width:12%">Minutes</th><th>Focus</th><th style="width:24%">Help in the game</th></tr>
+  <tr><td>Monday</td><td>10</td><td>Receive one trailer</td><td>Step by step</td></tr>
+  <tr><td>Tuesday</td><td>15</td><td>Three trailers, a rack that is nearly full</td><td>Hints</td></tr>
+  <tr><td>Wednesday</td><td>15</td><td>Ship six orders on three trucks</td><td>Hints</td></tr>
+  <tr><td>Thursday</td><td>12</td><td>Count, then explain every gap</td><td>Hints on request</td></tr>
+  <tr><td>Friday</td><td>15</td><td>Receive and ship at the same time</td><td>None</td></tr>
+  <tr><td>Discussion</td><td>8</td><td>Compare scorecards</td><td></td></tr>
+</table>
+
+<h2>What goes wrong, and the right answer</h2>
+<table>
+  <tr><th style="width:13%">Shift</th><th style="width:47%">What happens</th><th>Right answer</th></tr>
+  <tr><td>Monday</td><td>One pallet is a layer short (12 cases).</td><td>DIFD. The supplier sent too few, so the delivery and its goods receipt are reduced.</td></tr>
+  <tr><td>Tuesday</td><td>Two battery cases break during putaway.</td><td>DIFW. The loss goes to the warehouse difference account.</td></tr>
+  <tr><td></td><td>A generator pallet holds one case less than its label.</td><td>DIFD.</td></tr>
+  <tr><td></td><td>The system proposes a bin that already holds a pallet.</td><td>CHBD with another empty bin. The first bin is then blocked for putaway.</td></tr>
+  <tr><td></td><td>The high rack has too few empty bins.</td><td>Put two part pallets of one product together with /SCWM/ADPROD, then create the missing tasks again.</td></tr>
+  <tr><td></td><td>One pallet holds two products.</td><td>Split it with /SCWM/DCONS before creating tasks.</td></tr>
+  <tr><td>Wednesday</td><td>The first order needs all the cases that a pick shelf shows, but three are missing.</td><td>BIDP with the real quantity. The system finds the rest elsewhere and blocks the bin for a count.</td></tr>
+  <tr><td></td><td>The oldest pallet of drill kits can't be reached.</td><td>BIDF with 0 cases.</td></tr>
+  <tr><td></td><td>Rain ponchos and leaf rakes need four cases more than the pick shelf holds.</td><td>Replenish with /SCWM/REPL before releasing the wave.</td></tr>
+  <tr><td>Friday</td><td>The first trailer and the first truck arrive at almost the same time.</td><td>Ship the truck first. A trailer costs nothing while it waits at the gate.</td></tr>
+  <tr><td></td><td>The system proposes a sealant lot that expires on 05/10/2027. Hollis wants 90 days left.</td><td>CHBA with the bin of the lot that arrived on Tuesday.</td></tr>
+  <tr><td></td><td>Two rush orders arrive at 08:00.</td><td>Add them to a wave for the Oklahoma and the Omaha truck.</td></tr>
+  <tr><td></td><td>A pallet of tarps or ponchos is 12 cases short. Three battery cases break.</td><td>DIFD, then DIFW. The loss must be posted in the difference analyzer before the shift ends.</td></tr>
+</table>
+
+<h2>The five hidden errors on Thursday</h2>
+<table>
+  <tr><th style="width:27%">Cause</th><th style="width:37%">What the student sees</th><th>How to recognize it</th></tr>
+  <tr><td>Goods receipt posted twice</td><td>The system has 20 cases too many.</td><td>Two receipts of 20 cases on the same day.</td></tr>
+  <tr><td>Units typed as cases</td><td>The system has many times the real quantity.</td><td>Counted cases times units per case gives the system quantity.</td></tr>
+  <tr><td>Digits swapped</td><td>For example, the system has 42 and the count is 24.</td><td>The two numbers use the same digits, and the entry was typed from paper.</td></tr>
+  <tr><td>Wrong product picked</td><td>One pick shelf has three cases too few, its neighbor three too many.</td><td>The two gaps are equal and opposite, for two similar products.</td></tr>
+  <tr><td>Pallet in the wrong bin</td><td>One rack bin is empty, and another one holds a pallet that the system doesn't know.</td><td>The net gap for the product is zero. The second bin is not on the cycle count list. Students find it under /SCWM/PI_CREATE, "Only blocked bins".</td></tr>
+</table>
+
+<div class="keep">
+<h2>How the score works</h2>
+<table>
+  <tr><th style="width:24%">Part</th><th style="width:10%">Points</th><th>Rule</th></tr>
+  <tr><td>Stock accuracy</td><td>25</td><td>Minus 2.5 for every bin that doesn't match the system on Friday evening, and for every pallet still on the dock.</td></tr>
+  <tr><td>On time and in full</td><td>25</td><td>The share of the twelve orders that left complete and on time.</td></tr>
+  <tr><td>Causes found</td><td>20</td><td>Four points for each of the five hidden errors that is posted with its real cause.</td></tr>
+  <tr><td>Clean postings</td><td>15</td><td>Minus 1.5 for every confirmation or count that doesn't say what really happened.</td></tr>
+  <tr><td>Labor and stock rules</td><td>15</td><td>Nine points for 3.6 warehouse tasks per labor hour or more, none at 1.8 or less. Six points for shipping dates, minus 3 for every lot that is too old or out of order.</td></tr>
+</table>
+</div>
+<p>The scorecard also shows money: Hollis charges 3% of the goods' cost on late cases when fewer than 90% are on time, and on missing cases when fewer than 95% arrive. Carriers charge $75 an hour after two free hours at a door. Overtime after 14:00 costs $144 an hour for the team. These amounts don't change the points. Hollis, its rules and all amounts are invented for the game.</p>
+<p>A student who enters what is really on the floor and ships on time can reach 100 points with any class number.</p>
+
+<h2>Questions for the discussion</h2>
+<ol>
+  <li>Where did your system and your shelf separate first? What would have prevented it?</li>
+  <li>DIFD and DIFW remove the same number of cases. Why does the choice matter to the supplier and to the finance team?</li>
+  <li>When would you ship an order short instead of late?</li>
+  <li>The count corrected five numbers. Which of the five causes needs a change in the process, and which one?</li>
+  <li>The system proposed the wrong lot on Friday. How could the company teach the system the 90-day rule?</li>
+</ol>
+
+<h2>Good to know</h2>
+<ul>
+  <li>"Print or save as PDF" on the scorecard gives each student a page to hand in. It shows the name, the class number and the points. The name is typed by the student and is not checked.</li>
+  <li>The game runs in the browser and sends nothing to a server. Students can't continue on another computer.</li>
+  <li>Screens follow the steps, field names and transaction codes of SAP EWM in a simpler form. The game is not connected to an SAP system and doesn't replace SAP training.</li>
+</ul>
+<p class="lead">SAP is a trademark of SAP SE. Dock to Door is not affiliated with or endorsed by SAP SE. Companies, people and data are fictional. Created by Ashir Mansuri.</p>
+</body>
+</html>
