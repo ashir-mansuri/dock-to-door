@@ -46,6 +46,10 @@ If the repository is public, students can find the instructor guide in `docs/`. 
 
 | Path | What it holds |
 | --- | --- |
+| `index.html`, `src/front/` | The front page: text, styles and script |
+| `play.html` | The page that loads the game |
+| `legal.html`, `404.html` | Privacy and terms, and the page for wrong addresses |
+| `public/` | The icon and the pictures on the front page |
 | `src/engine/` | The rules. `index.ts` runs one action at a time, `setup.ts` creates the stock and hides the errors, `report.ts` holds the shift report and the score |
 | `src/data/` | Bins, products, trailers, orders, the story and the training |
 | `src/screens/` | The SAP screens |
@@ -58,4 +62,4 @@ To change orders, trailers or departure times, edit `src/data/trailers.ts` and r
 
 ## Licence and trademarks
 
-MIT, see `LICENSE`. The game shows its license and the credits for React, Tailwind CSS and the Inter typeface at the bottom of the start page. SAP is a trademark of SAP SE. This project is not affiliated with or endorsed by SAP. All companies, people and data in the game are fictional.
+MIT, see `LICENSE`. The front page uses the Manrope typeface (`src/front/fonts/LICENSE.txt`). The game shows its license and the credits for React, Tailwind CSS and the Inter typeface at the bottom of the start page. SAP is a trademark of SAP SE. This project is not affiliated with or endorsed by SAP. All companies, people and data in the game are fictional.

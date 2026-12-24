@@ -1,17 +1,64 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dock to Door: a warehouse simulation</title>
-    <meta name="description" content="Run a US distribution center for a week with the steps, documents and transaction codes of SAP EWM." />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<title>Dock to Door: a warehouse simulation based on SAP EWM</title>
+<meta name="description" content="Run a US distribution center for one working week. Receive trailers, ship trucks and count stock with the steps and codes of SAP EWM. Free, no account.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://ashir-mansuri.github.io/dock-to-door/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dock to Door">
+<meta property="og:description" content="Run a US distribution center for one working week. Receive trailers, ship trucks and count stock with the steps and codes of SAP EWM. Free, no account.">
+<meta property="og:url" content="https://ashir-mansuri.github.io/dock-to-door/">
+<meta property="og:image" content="https://ashir-mansuri.github.io/dock-to-door/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/src/front/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="nav"><a class="home" href="#content">Dock to Door</a>
+<nav id="menu" aria-label="Page"><a href="#how" style="--n:1">How it works</a><a href="#week" style="--n:2">The week</a><a href="#class" style="--n:3">For a class</a><a href="#questions" style="--n:4">Questions</a></nav>
+<a class="button go" href="play.html" data-save="dock-to-door" data-continue="Continue your week">Start the week</a>
+<button type="button" aria-controls="menu" aria-expanded="false" aria-label="Menu"><i></i><i></i></button></header>
+<main id="content">
+<section class="hero"><div class="wrap">
+<h1>Run a US warehouse <br>for one working week</h1>
+<p class="lead">A free simulation of a distribution center in Kansas City. Receive trailers, ship trucks and count stock with the steps, documents and codes of SAP Extended Warehouse Management.</p>
+<a class="button go" href="play.html" data-save="dock-to-door" data-continue="Continue your week">Start the week</a>
+<p class="proof">Five shifts, about 75 minutes, no account</p>
+<figure class="shot"><picture><source media="(max-width:600px)" srcset="/img/phone.webp" width="780" height="1360">
+<img src="/img/desk.webp" width="2160" height="1320" alt="The handheld scanner in the game. It asks for nine cases of hammers from bin 05-01-1, and the bin beside it holds six."></picture></figure>
+</div></section>
+<section><div class="wrap">
+<h2>The scanner asks for nine cases. The bin holds six</h2>
+<p class="lead">The game keeps two records: what the system says and what is really on the shelf. Confirm the wrong bin or the wrong quantity and the two drift apart. You find out at the end of the shift.</p>
+</div></section>
+<section><div class="wrap">
+<h2>What you get out of it</h2>
+<div class="pair why"><div><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M255.42,117l-14-35A15.93,15.93,0,0,0,226.58,72H192V64a8,8,0,0,0-8-8H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A7.94,7.94,0,0,0,255.42,117ZM192,88h34.58l9.6,24H192ZM32,72H176v64H32ZM80,208a16,16,0,1,1,16-16A16,16,0,0,1,80,208Zm81-24H111a32,32,0,0,0-62,0H32V152H176v12.31A32.11,32.11,0,0,0,161,184Zm31,24a16,16,0,1,1,16-16A16,16,0,0,1,192,208Zm48-24H223a32.06,32.06,0,0,0-31-24V128h48Z"/></svg><h3>Work the whole dock</h3><p>Check trailers in at the gate, bring them to a door, unload, post the goods receipt and put every pallet away.</p></div><div><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,48V88a8,8,0,0,1-16,0V56H184a8,8,0,0,1,0-16h40A8,8,0,0,1,232,48ZM72,200H40V168a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16Zm152-40a8,8,0,0,0-8,8v32H184a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V168A8,8,0,0,0,224,160ZM32,96a8,8,0,0,0,8-8V56H72a8,8,0,0,0,0-16H32a8,8,0,0,0-8,8V88A8,8,0,0,0,32,96ZM80,80a8,8,0,0,0-8,8v80a8,8,0,0,0,16,0V88A8,8,0,0,0,80,80Zm104,88V88a8,8,0,0,0-16,0v80a8,8,0,0,0,16,0ZM144,80a8,8,0,0,0-8,8v80a8,8,0,0,0,16,0V88A8,8,0,0,0,144,80Zm-32,0a8,8,0,0,0-8,8v80a8,8,0,0,0,16,0V88A8,8,0,0,0,112,80Z"/></svg><h3>Handle what goes wrong</h3><p>Short pallets, damaged cases and bins nobody can reach. Each one needs the right exception code on the scanner.</p></div><div><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M232,136.66A104.12,104.12,0,1,1,119.34,24,8,8,0,0,1,120.66,40,88.12,88.12,0,1,0,216,135.34,8,8,0,0,1,232,136.66ZM120,72v56a8,8,0,0,0,8,8h56a8,8,0,0,0,0-16H136V72a8,8,0,0,0-16,0Zm40-24a12,12,0,1,0-12-12A12,12,0,0,0,160,48Zm36,24a12,12,0,1,0-12-12A12,12,0,0,0,196,72Zm24,36a12,12,0,1,0-12-12A12,12,0,0,0,220,108Z"/></svg><h3>Feel the clock</h3><p>Every outbound truck has a latest departure. Late and missing cases cost money and points.</p></div><div><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></svg><h3>Get a fair score</h3><p>The scorecard shows what you did and what it cost. Someone who works carefully can always reach 100.</p></div></div>
+</div></section>
+<section class="say"><div class="wrap"><p>Count the pallet, not the label. The label only tells you what somebody meant to send.</p></div></section>
+<section id="how"><div class="wrap">
+<h2>How it works</h2>
+<ol class="steps"><li><b>1</b><h3>Take the training</h3><p>Six short lessons and a quiz. Eight of ten correct answers start the week.</p></li><li><b>2</b><h3>Work five shifts</h3><p>Each day opens with a memo and a list of goals. You post every document yourself.</p></li><li><b>3</b><h3>Read the scorecard</h3><p>See what matched, what didn’t and why, with a score out of 100.</p></li></ol>
+</div></section>
+<section id="week"><div class="wrap">
+<h2>Five shifts behind five doors</h2>
+<ol class="doors"><li style="--n:0"><b aria-hidden="true">1</b><div class="bay"><h3>Monday</h3><strong>The first truck</strong><p>One trailer with eight pallets. You take it from the gate to the rack, one step at a time.</p></div></li><li style="--n:1"><b aria-hidden="true">2</b><div class="bay"><h3>Tuesday</h3><strong>A rack that is nearly full</strong><p>Three trailers arrive and there is hardly a free bin.</p></div></li><li style="--n:2"><b aria-hidden="true">3</b><div class="bay"><h3>Wednesday</h3><strong>Trucks that won’t wait</strong><p>Six customer orders on three trucks, each with a latest departure.</p></div></li><li style="--n:3"><b aria-hidden="true">4</b><div class="bay"><h3>Thursday</h3><strong>Count what is there</strong><p>Five errors are hidden in the bins. Find them and explain each one.</p></div></li><li style="--n:4"><b aria-hidden="true">5</b><div class="bay"><h3>Friday</h3><strong>Both at once</strong><p>Receive and ship at the same time, without help. Then you get your scorecard.</p></div></li></ol>
+</div></section>
+<section id="class"><div class="wrap">
+<h2>Made for a class</h2>
+<div class="pair why three"><div><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg><h3>Everyone gets the same week</h3><p>Students who type the same class number get the same trailers, orders and hidden errors.</p></div><div><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M239.43,133l-32-80h0a8,8,0,0,0-9.16-4.84L136,62V40a8,8,0,0,0-16,0V65.58L54.26,80.19A8,8,0,0,0,48.57,85h0v.06L16.57,165a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32a7.92,7.92,0,0,0-.57-3L66.92,93.77,120,82V208H104a8,8,0,0,0,0,16h48a8,8,0,0,0,0-16H136V78.42L187,67.1,160.57,133a7.92,7.92,0,0,0-.57,3c0,23.31,24.54,32,40,32s40-8.69,40-32A7.92,7.92,0,0,0,239.43,133ZM56,184c-7.53,0-22.76-3.61-23.93-14.64L56,109.54l23.93,59.82C78.76,180.39,63.53,184,56,184Zm144-32c-7.53,0-22.76-3.61-23.93-14.64L200,77.54l23.93,59.82C222.76,148.39,207.53,152,200,152Z"/></svg><h3>Tested to be winnable</h3><p>An automated student plays 100 different weeks and scores full marks in each one.</p></div><div><svg class="i" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M72,104a8,8,0,0,1,8-8h96a8,8,0,0,1,0,16H80A8,8,0,0,1,72,104Zm8,40h96a8,8,0,0,0,0-16H80a8,8,0,0,0,0,16ZM232,56V208a8,8,0,0,1-11.58,7.15L192,200.94l-28.42,14.21a8,8,0,0,1-7.16,0L128,200.94,99.58,215.15a8,8,0,0,1-7.16,0L64,200.94,35.58,215.15A8,8,0,0,1,24,208V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56Zm-16,0H40V195.06l20.42-10.22a8,8,0,0,1,7.16,0L96,199.06l28.42-14.22a8,8,0,0,1,7.16,0L160,199.06l28.42-14.22a8,8,0,0,1,7.16,0L216,195.06Z"/></svg><h3>A scorecard to talk about</h3><p>Each student ends with a score and the reasons behind it, ready for a discussion.</p></div></div>
+</div></section>
+<section id="questions"><div class="wrap">
+<h2>Questions people ask</h2>
+<div class="ask"><details><summary>Is it free?</summary><p>Yes. There is nothing to buy and no account. The source code is open under the MIT license.</p></details><details><summary>How long does it take?</summary><p>About 75 minutes for the whole week, plus the training. The game saves by itself, so you can stop after any shift.</p></details><details><summary>Do I need warehouse or SAP experience?</summary><p>No. The training explains the building, the documents and the scanner. Monday then takes you through one trailer step by step.</p></details><details><summary>Is this real SAP software?</summary><p>No. The steps, documents and transaction codes are modelled on SAP Extended Warehouse Management. The game is an independent project and is not connected to SAP.</p></details><details><summary>What is a class number?</summary><p>Any number you agree on. Everyone who types it before starting gets the same week, so results can be compared.</p></details><details><summary>Where is my week saved?</summary><p>In the browser you use, on your own device. Use the same browser to continue.</p></details><details><summary>Does it work on a phone?</summary><p>It opens on a phone, but it is easiest on a laptop.</p></details><details><summary>Are the companies real?</summary><p>No. Larkfield Supply, its customers, suppliers and people are invented.</p></details></div>
+</div></section>
+<section class="end"><div class="wrap"><h2>The first trailer is on its way</h2><p>Free, with nothing to install. If the week goes wrong, start a new one.</p><a class="button" href="play.html" data-save="dock-to-door" data-continue="Continue your week">Start the week</a></div></section>
+</main>
+<footer><div class="wrap"><nav aria-label="Footer"><a href="play.html">Open the game</a><a href="https://github.com/ashir-mansuri/dock-to-door">Source on GitHub</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#terms">Terms</a></nav>
+<p>Created by Ashir Mansuri. An educational simulation with fictional companies and data. The processes are modelled on SAP EWM. The game is not made by, connected to or endorsed by SAP. SAP is a trademark of SAP SE.</p></div></footer>
+<script type="module" src="/src/front/site.ts"></script>
+</body>
 </html>
