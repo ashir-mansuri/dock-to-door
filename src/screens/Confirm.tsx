@@ -1,20 +1,11 @@
 import { useState } from 'react';
+import { EXCEPTIONS } from '../data/codes.ts';
 import { AREAS, areaOf } from '../data/warehouse.ts';
 import { fieldNote } from '../engine/core.ts';
 import type { Confirmation, ExceptionCode, Game, Task } from '../engine/types.ts';
 import { Button, Grid, Input, Panel, Select, Transaction, usDate } from '../ui.tsx';
 import type { Column } from '../ui.tsx';
 import { useGame } from '../useGame.ts';
-
-const EXCEPTIONS: Array<{ code: ExceptionCode; text: string; processes: Array<Task['process']> }> = [
-  { code: '', text: 'None', processes: ['1010', '2010', '3010'] },
-  { code: 'CHBD', text: 'Change Destination Bin', processes: ['1010'] },
-  { code: 'DIFD', text: 'Difference as Charges for Inbound Delivery', processes: ['1010'] },
-  { code: 'DIFW', text: 'Difference as Charges for Warehouse', processes: ['1010'] },
-  { code: 'BIDP', text: 'Bin Denial (Quantity Zero or Partial)', processes: ['2010', '3010'] },
-  { code: 'BIDF', text: 'Bin Denial (Full)', processes: ['2010', '3010'] },
-  { code: 'CHBA', text: 'Change Batch', processes: ['2010'] },
-];
 
 export const codesFor = (process: Task['process'] | undefined) => EXCEPTIONS.filter((x) => process && x.processes.includes(process));
 export const codeOf = (text: string): ExceptionCode => EXCEPTIONS.find((x) => x.code === text)?.code ?? '';

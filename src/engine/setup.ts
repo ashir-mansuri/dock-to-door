@@ -1,17 +1,17 @@
 // The opening stock, and what each night brings: trailers, orders and other people's mistakes.
 import { areaOf, BINS, COUNT_EVERY, fixedBin, product, PRODUCTS, SHELF_MAX } from '../data/warehouse.ts';
 import { DATES, SHORT, SHIFTS, TRAILERS, TRUCKS } from '../data/trailers.ts';
-import type { Shift, Truck } from '../data/trailers.ts';
+import type { Shift, Trailer, Truck } from '../data/trailers.ts';
 import { addDays, addStock, emptyBins, inBin, minusWorkdays, mismatches, newDocument, newUnit, onHand, pick, random, SHIFT_START, shuffle, today } from './core.ts';
-import type { DeliveryItem, Game } from './types.ts';
+import type { DeliveryItem, Game, TransportUnit } from './types.ts';
 
 /** Rush orders reach the warehouse on Friday at 08:00 */
 export const RUSH_AT = 480;
 
 const usShort = (date: string) => `${date.slice(5, 7)}/${date.slice(8)}`;
 
-/** Monday morning, with opening stock where system and floor agree */
-export function newGame(seed: number, student = ''): Game {
+/** The warehouse with its opening stock, where system and floor agree. Nothing is due yet. */
+export function openWarehouse(seed: number, student = ''): Game {
   const g: Game = {
     version: 2,
     seed,
@@ -92,16 +92,22 @@ export function newGame(seed: number, student = ''): Game {
     }
   }
 
-  planTrailers(g);
+  return g;
+}
+
+/** Monday morning of the scored week */
+export function newGame(seed: number, student = ''): Game {
+  const g = openWarehouse(seed, student);
+  planTrailers(g, TRAILERS.MON);
   // Monday's one surprise: a layer is missing
   pick(g, g.units.filter((u) => product(u.product).layer === 12)).actual -= 12;
 
   return g;
 }
 
-/** Create the shift's inbound deliveries and handling units */
-function planTrailers(g: Game) {
-  for (const t of TRAILERS[g.shift]) {
+/** Create inbound deliveries and handling units for the trailers of a shift */
+export function planTrailers(g: Game, trailers: Array<Trailer>) {
+  for (const t of trailers) {
     g.trailers.push({ id: t.tu, carrier: t.carrier, eta: t.eta, status: 'Planned', door: '', docked: null, left: null, cutoff: null, route: '' });
     const items: Array<DeliveryItem> = [];
 
@@ -134,8 +140,10 @@ function planTrailers(g: Game) {
   }
 }
 
+export const plannedTruck = (t: Truck): TransportUnit => ({ id: t.tu, carrier: t.carrier, eta: t.eta, status: 'Planned', door: '', docked: null, left: null, cutoff: t.cutoff, route: t.route });
+
 /** Create the outbound delivery orders of a truck's stops */
-function planOrders(g: Game, truck: Truck, rush: boolean) {
+export function planOrders(g: Game, truck: Truck, rush: boolean) {
   truck.stops.forEach((stop, i) => {
     if (Boolean(stop.rush) !== rush) {
       return;
@@ -297,8 +305,8 @@ export function nextMorning(g: Game) {
   g.phase = 'briefing';
   g.minute = SHIFT_START;
   g.notice = '';
-  g.trailers = TRUCKS[next].map((t) => ({ id: t.tu, carrier: t.carrier, eta: t.eta, status: 'Planned', door: '', docked: null, left: null, cutoff: t.cutoff, route: t.route }));
-  planTrailers(g);
+  g.trailers = TRUCKS[next].map((t) => plannedTruck(t));
+  planTrailers(g, TRAILERS[next]);
   const units = (start: string, vendor: string) => g.units.filter((u) => u.state === 'trailer' && u.pallet === '' && u.product.startsWith(start) && g.deliveries.find((d) => d.id === u.delivery)?.vendor === vendor);
 
   const nights: Record<Shift, () => void> = {

@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dock to Door: standard operating procedures</title>
+<style>
+  @page { size: Letter; margin: 0.8in; }
+  body { font: 11pt/1.45 Inter, "Segoe UI", Arial, sans-serif; color: #1d2d3e; }
+  h1 { font-size: 22pt; margin: 0 0 2pt; }
+  h2 { font-size: 14pt; margin: 20pt 0 6pt; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 11pt 0 3pt; break-after: avoid; }
+  p, ul, ol { margin: 0 0 7pt; }
+  ul, ol { padding-left: 18pt; }
+  li { margin-bottom: 2.5pt; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 9pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 8pt 4pt 0; border-bottom: 0.75pt solid #bcc3ca; font-size: 10.5pt; line-height: 1.4; }
+  th { font-weight: 600; }
+  thead { display: table-header-group; }
+  tr, .keep, .note { break-inside: avoid; }
+  tbody th { white-space: nowrap; }
+  .fit td:nth-child(-n+2) { white-space: nowrap; }
+  code { font: 600 9.5pt ui-monospace, "DejaVu Sans Mono", Menlo, monospace; white-space: nowrap; }
+  .lead { color: #556b82; margin-bottom: 12pt; }
+  .meta { background: #f3f5f8; margin-bottom: 8pt; break-inside: avoid; break-after: avoid; }
+  .meta th { width: 58pt; padding-left: 8pt; }
+  .meta tr:last-child th, .meta tr:last-child td { border-bottom: 0; }
+  .note { border: 0.75pt solid #e76500; border-radius: 4pt; padding: 6pt 9pt; margin: 8pt 0 10pt; }
+  .toc { columns: 2; column-gap: 24pt; list-style: none; padding: 0; }
+  .toc li { display: flex; justify-content: space-between; border-bottom: 0.75pt dotted #bcc3ca; }
+  .small { font-size: 9.5pt; color: #556b82; border-top: 0.75pt solid #bcc3ca; padding-top: 6pt; margin-top: 16pt; }
+</style>
+</head>
+<body>
+<h1>Standard Operating Procedures</h1>
+<p class="lead">Dock to Door, a warehouse simulation. Ashir Mansuri, December 2026</p>
+<p>Keep this open while you play. SOP-02 is the routine for every shift. The others are there to look up when you need them.</p>
+<p>The code after a screen is the SAP transaction it is modelled on. Type it into the search field at the top of the game and the screen opens.</p>
+<ul class="toc"><li><span>Larkfield at a glance</span><span>1</span></li><li><span>SOP-01 Start a week</span><span>2</span></li><li><span>SOP-02 Run a shift</span><span>3</span></li><li><span>SOP-03 Receive a trailer</span><span>4</span></li><li><span>SOP-04 Put pallets away</span><span>4</span></li><li><span>SOP-05 Record putaway exceptions</span><span>5</span></li><li><span>SOP-06 Make room in the high rack</span><span>5</span></li><li><span>SOP-07 Refill the pick shelves</span><span>6</span></li><li><span>SOP-08 Pick customer orders</span><span>6</span></li><li><span>SOP-09 Pack, load and send the truck</span><span>7</span></li><li><span>SOP-10 Count the stock</span><span>8</span></li><li><span>SOP-11 Explain and post a gap</span><span>8</span></li><li><span>SOP-12 Finish the week and hand it in</span><span>9</span></li><li><span>Checklist for every shift</span><span>9</span></li><li><span>Transaction codes</span><span>9</span></li><li><span>Numbers and short forms</span><span>10</span></li></ul>
+
+<h2>Larkfield at a glance</h2>
+<p>Larkfield Supply Co. is a fictional wholesaler. It buys hardware, garden goods and storm supplies from American manufacturers and sells them to American stores. Everything passes through warehouse KC01 in Kansas City. Every quantity in the game is in cases (CS).</p>
+<table class="fit">
+  <thead><tr><th>Storage type</th><th>Bins</th><th>What goes there</th><th>Rule</th></tr></thead>
+  <tr><td>0010 High rack</td><td>Aisles 01 to 04</td><td>Tools, garden goods, tarps, straps, ponchos, pumps</td><td>One pallet in a bin</td></tr>
+  <tr><td>0020 Bulk rows</td><td>B-01 to B-08</td><td>Generators, potting soil, ice melt</td><td>One product in a row, up to 4 pallets</td></tr>
+  <tr><td>0050 Pick shelves</td><td>Aisles 05 and 06</td><td>Small hardware, and single cases of the rack products</td><td>Each product has a fixed bin, up to 40 cases</td></tr>
+  <tr><td>0060 Dated stock</td><td>Aisle 07</td><td>Batteries, roof sealant</td><td>One lot in a bin</td></tr>
+</table>
+<p>A bin number reads aisle, stack, level: 02-04-3 is aisle 02, stack 04, level 3. Inbound doors are DI01 to DI04, outbound doors DO05 to DO08.</p>
+<div class="keep">
+<p><strong>What mistakes cost.</strong> These amounts are shown on the shift reports. They don't change your points.</p>
+<table>
+  <tr><th>Detention</th><td>Two hours at a door are free. After that the carrier charges $75 an hour.</td></tr>
+  <tr><th>Hollis</th><td>Hollis Farm &amp; Home wants 90% of the cases on time and 95% in full. If you miss a goal, it charges 3% of the goods' cost on the cases that missed it.</td></tr>
+  <tr><th>Overtime</th><td>The shift ends at 14:00. After that the team costs $144 an hour.</td></tr>
+</table>
+</div>
+<div class="keep">
+<p><strong>Scoring.</strong> The scorecard on Friday has 100 points.</p>
+<table>
+  <thead><tr><th>Part</th><th>Points</th><th>Full points</th><th>Points lost</th></tr></thead>
+  <tr><td>Stock accuracy</td><td>25</td><td>Every bin matches the system on Friday evening</td><td>2.5 for each bin that doesn't, and for each pallet left on the dock</td></tr>
+  <tr><td>On time and in full</td><td>25</td><td>Every order leaves complete and on time</td><td>In proportion</td></tr>
+  <tr><td>Causes found</td><td>20</td><td>Every hidden error is posted with its real cause</td><td>In proportion</td></tr>
+  <tr><td>Clean postings</td><td>15</td><td>Every confirmation and count says what really happened</td><td>1.5 for each that doesn't</td></tr>
+  <tr><td>Labor and stock rules</td><td>15</td><td>3.6 warehouse tasks per labor hour (9 points), and no lot shipped too old or out of order (6 points)</td><td>In proportion, down to zero at 1.8 tasks. 3 for each lot</td></tr>
+</table>
+</div>
+
+<h2>SOP-01 Start a week</h2>
+<table class="meta"><tr><th>When</th><td>First session, or a new attempt</td></tr><tr><th>Screen</th><td>Start page</td></tr></table>
+<ol>
+  <li>Do the training and pass the quiz with 8 of 10. You can try again as often as you like.</li>
+  <li>Do the exercises. Each one is a single process in a practice warehouse, and none of them changes your scored week.</li>
+  <li>Enter your name for the scorecard, and the class number if you have one.</li>
+  <li>Choose <strong>Start on Monday</strong>.</li>
+</ol>
+<p><strong>Done when</strong> you see Monday's memos.</p>
+<p class="note">The game saves by itself, but only in this browser on this computer. To go on later, choose <strong>Continue</strong> on the start page. A new week replaces the old one, so save your scorecard first (SOP-12).</p>
+
+<h2>SOP-02 Run a shift</h2>
+<table class="meta"><tr><th>When</th><td>Every day</td></tr><tr><th>Screens</th><td>Launchpad, the shift panel on the right, the message bar at the bottom</td></tr></table>
+<ol>
+  <li>Read the memos and the goals. They hold facts that no screen shows, such as a customer's rule for dates.</li>
+  <li>Look at the shift panel. It lists trailers at the gate, the next one that is due, and the trucks with their departure times.</li>
+  <li>If there is nothing to do yet, choose <strong>Wait for the trailer</strong>. The clock jumps to its arrival.</li>
+  <li>Work on what leaves first. Outbound trucks have a latest departure. An inbound trailer costs nothing while it waits at the gate.</li>
+  <li>Read the message bar after every posting. Red means that nothing was posted.</li>
+  <li>When everything is done, choose <strong>End the shift</strong>. If something is still open, the message bar says what.</li>
+  <li>Read the shift report. It shows what matched, what didn't and why.</li>
+</ol>
+<div class="keep">
+<h3>How long things take on the game clock</h3>
+<table>
+  <thead><tr><th>Receiving and putaway</th><th>Minutes</th><th>Shipping and counting</th><th>Minutes</th></tr></thead>
+  <tr><td>Arrival at checkpoint</td><td>5</td><td>Create a wave, or release it</td><td>1</td></tr>
+  <tr><td>Arrival at door</td><td>10</td><td>Pick from a shelf</td><td>3</td></tr>
+  <tr><td>Unload one handling unit</td><td>4</td><td>Pick a full pallet from the rack</td><td>6</td></tr>
+  <tr><td>Goods receipt</td><td>2</td><td>Pick single cases from the rack</td><td>10</td></tr>
+  <tr><td>Split a mixed pallet</td><td>6</td><td>Pick from bulk rows or dated stock</td><td>5</td></tr>
+  <tr><td>Put a pallet away, with the scanner</td><td>8</td><td>Refill a pick shelf</td><td>8</td></tr>
+  <tr><td>Put a pallet away, from the paper list</td><td>7</td><td>Pack a handling unit</td><td>5</td></tr>
+  <tr><td>Move product</td><td>5</td><td>Load one handling unit</td><td>2</td></tr>
+  <tr><td>Departure from door</td><td>5</td><td>Count one bin</td><td>5</td></tr>
+</table>
+</div>
+<p><strong>Done when</strong> the shift report is open.</p>
+
+<h2>SOP-03 Receive a trailer</h2>
+<table class="meta"><tr><th>When</th><td>A trailer is at the gate</td></tr><tr><th>Screens</th><td>Maintain Inbound Delivery <code>/SCWM/PRDI</code>, Process Transportation Unit <code>/SCWM/TU</code>, Unload <code>/SCWM/UNLOAD</code></td></tr></table>
+<ol>
+  <li>Open the inbound delivery and read what is on the trailer. The tab Handling Units shows every pallet.</li>
+  <li>In Process Transportation Unit, select the trailer and press <strong>Arrival at Checkpoint</strong>.</li>
+  <li>Assign a free inbound door and press <strong>Arrival at Door</strong>. The two free hours start now.</li>
+  <li>In Unload, tick the handling units and press <strong>Unload</strong>.</li>
+  <li>Count the pallets on the dock and compare them with their labels. Remember what differs: you enter it at putaway (SOP-05).</li>
+  <li>In the inbound delivery, press <strong>Goods Receipt</strong>. The stock is booked as type F1, in putaway.</li>
+  <li>Press <strong>Departure from Door</strong>, then <strong>Departure from Checkpoint</strong>. Do this before you put the pallets away.</li>
+</ol>
+<p><strong>Done when</strong> the trailer has the status Completed and the goods receipt is posted.</p>
+
+<h2>SOP-04 Put pallets away</h2>
+<table class="meta"><tr><th>When</th><td>Pallets stand on the dock</td></tr><tr><th>Screens</th><td>Deconsolidation <code>/SCWM/DCONS</code>, Putaway for Inbound Delivery <code>/SCWM/TODLV_I</code>, scanner <code>/SCWM/RFUI</code>, Confirm Warehouse Task <code>/SCWM/TO_CONF</code></td></tr></table>
+<h3>Create the tasks</h3>
+<ol>
+  <li>If a pallet holds more than one product, split it first in Deconsolidation.</li>
+  <li>In Putaway for Inbound Delivery, tick the handling units and press <strong>Create + Save</strong>. The system chooses a bin by the rule of the storage type.</li>
+</ol>
+<h3>Confirm with the scanner</h3>
+<ol start="3">
+  <li>Open the scanner, press Enter to log on and choose 03, 03, 01.</li>
+  <li>Scan the pallet. Then scan the bin with the orange ring. Brown bins are taken.</li>
+  <li>Count the cases, type the number and press Enter. If anything differs, go to SOP-05 before you press Enter.</li>
+</ol>
+<h3>Or confirm from the paper list</h3>
+<ol start="6">
+  <li>Open Confirm Warehouse Task and select the warehouse order.</li>
+  <li>Read Tasha's notes under the list. She writes what really happened. Change the quantity or bin and add an exception code where her note differs.</li>
+  <li>Tick the tasks and press <strong>Confirm + Save</strong>.</li>
+</ol>
+<p><strong>Done when</strong> no pallet is left on the dock and the stock is type F2.</p>
+
+<h2>SOP-05 Record putaway exceptions</h2>
+<table class="meta"><tr><th>When</th><td>The bin is taken, or cases are missing</td></tr><tr><th>Screens</th><td>Scanner <code>/SCWM/RFUI</code> or Confirm Warehouse Task <code>/SCWM/TO_CONF</code></td></tr></table>
+<table class="keep">
+  <thead><tr><th>What happened</th><th>Enter</th><th>What the system does</th></tr></thead>
+  <tr><td>The supplier sent too few</td><td>The real quantity and <code>DIFD</code></td><td>Reduces the delivery and its goods receipt. Larkfield pays only for what came.</td></tr>
+  <tr><td>Cases broke or got lost in our building</td><td>The real quantity and <code>DIFW</code></td><td>Sends the loss to the difference analyzer. Post it there (SOP-11).</td></tr>
+  <tr><td>Another pallet stands in the bin</td><td>An empty bin and <code>CHBD</code></td><td>Stores the pallet in the new bin and blocks the first one for putaway until it is counted.</td></tr>
+</table>
+<p>To choose between DIFD and DIFW, ask where the cases went missing. If they were never on the trailer, it is DIFD. If they arrived and were damaged later, it is DIFW.</p>
+<p>Display Storage Bin <code>/SCWM/LS03</code> shows what the system knows about a bin, and whether it is blocked.</p>
+<p>A task takes one exception code. If the bin is taken and cases are missing too, confirm the quantity first and move the stock afterwards with Move Product.</p>
+<p><strong>Done when</strong> the system shows the bin and the quantity that are really there.</p>
+
+<h2>SOP-06 Make room in the high rack</h2>
+<table class="meta"><tr><th>When</th><td>The system says "No empty bin found"</td></tr><tr><th>Screen</th><td>Move Product <code>/SCWM/ADPROD</code></td></tr></table>
+<ol>
+  <li>Look for a product that stands in two rack bins with part pallets. The column Full Pallet shows how many cases fit on one.</li>
+  <li>Check that both together are not more than a full pallet.</li>
+  <li>Select one of them, enter the bin of the other as the destination and press <strong>Create + Save</strong>. The move is confirmed at once.</li>
+  <li>Create the missing putaway tasks again (SOP-04).</li>
+</ol>
+<div class="keep">
+<p>If the building is full and nothing can be combined, you can end the shift and leave pallets on the dock. Goods without a bin can't be sold, and pallets that are still there on Friday evening cost points.</p>
+<p><strong>Done when</strong> every pallet has a task.</p>
+</div>
+
+<h2>SOP-07 Refill the pick shelves</h2>
+<table class="meta"><tr><th>When</th><td>Before you release a wave</td></tr><tr><th>Screens</th><td>Schedule Replenishment <code>/SCWM/REPL</code>, scanner <code>/SCWM/RFUI</code></td></tr></table>
+<ol>
+  <li>Compare the columns Free Stock and Orders Need. A shelf is low when it holds fewer than 8 cases, or fewer than the open orders need.</li>
+  <li>Tick the shelves that today's orders need. <strong>Select Low Bins</strong> ticks every low shelf.</li>
+  <li>Press <strong>Create + Save</strong>.</li>
+  <li>On the scanner choose 04, 01, 04, scan the replenishment order and confirm each task.</li>
+</ol>
+<p>If the wave comes first, single cases are taken from the high rack. That takes 10 minutes for each pick instead of 3.</p>
+<p><strong>Done when</strong> no replenishment task is open. The shift can't end before that.</p>
+
+<h2>SOP-08 Pick customer orders</h2>
+<table class="meta"><tr><th>When</th><td>Orders wait for a truck</td></tr><tr><th>Screens</th><td>Maintain Outbound Delivery Order <code>/SCWM/PRDO</code>, Wave Management <code>/SCWM/WAVE</code>, scanner <code>/SCWM/RFUI</code> or Confirm Warehouse Task <code>/SCWM/TO_CONF</code></td></tr></table>
+<h3>Create the picks</h3>
+<ol>
+  <li>Read the orders for the truck that leaves first.</li>
+  <li>Refill the shelves they need (SOP-07).</li>
+  <li>In Wave Management, tick the orders for that truck and press <strong>Create Wave</strong>.</li>
+  <li>Select the wave and press <strong>Release Wave</strong>. This creates the picking tasks. If stock is missing, you can release the same wave again later.</li>
+</ol>
+<p>The system takes full pallets from the high rack, oldest receipt first (FIFO), and single cases from the pick shelves. For goods with a date it takes the lot that expires first (FEFO). It doesn't know the rules of single customers.</p>
+<h3>Confirm the picks</h3>
+<ol start="5">
+  <li>On the scanner choose 04, 01, 04 and scan a warehouse order.</li>
+  <li>Scan the bin, count what is there and type the cases you take.</li>
+</ol>
+<table class="keep">
+  <thead><tr><th>What happened</th><th>Enter</th><th>What the system does</th></tr></thead>
+  <tr><td>The bin holds less than the task asks for</td><td>What you took and <code>BIDP</code></td><td>Creates a task for the rest from another bin and blocks this bin for picking until it is counted</td></tr>
+  <tr><td>You can't take anything</td><td>0 and <code>BIDF</code></td><td>The same, for the full quantity</td></tr>
+  <tr><td>The customer needs another lot</td><td>The bin of that lot, the full quantity and <code>CHBA</code></td><td>Records the batch that was really picked</td></tr>
+</table>
+<p>Never confirm ten when there were seven. The customer counts too.</p>
+<p><strong>Done when</strong> the wave shows 0 cases not picked.</p>
+
+<h2>SOP-09 Pack, load and send the truck</h2>
+<table class="meta"><tr><th>When</th><td>The orders of a truck are picked</td></tr><tr><th>Screens</th><td>Work Center: Packing <code>/SCWM/PACK</code>, Process Transportation Unit <code>/SCWM/TU</code>, Load <code>/SCWM/LOAD</code>, Maintain Outbound Delivery Order <code>/SCWM/PRDO</code></td></tr></table>
+<ol>
+  <li>In Packing, tick all loose cases of one store and press <strong>Create HU + Pack</strong>. One handling unit can hold goods for one store only. Full pallets don't need packing.</li>
+  <li>In Process Transportation Unit, check the truck in and bring it to an outbound door. You can do this while you still pick.</li>
+  <li>In Load, load the last stop first. The driver unloads from the back. The wrong order costs 10 minutes.</li>
+  <li>In the outbound delivery order, press <strong>Goods Issue</strong> for every order on the truck. The goods leave our stock at this moment.</li>
+  <li>Press <strong>Departure from Door</strong> before the latest departure, then <strong>Departure from Checkpoint</strong>.</li>
+</ol>
+<div class="keep">
+<h3>If cases are missing and the time is up</h3>
+<ul>
+  <li>Tick <strong>Allow delivery split</strong> before the goods issue to ship what you have. The missing cases count against "in full".</li>
+  <li>Tick <strong>Leave open orders behind</strong> before the departure to send the truck without an order that isn't picked.</li>
+  <li>A late truck makes every order on it late. Compare that with a few missing cases before you decide.</li>
+</ul>
+</div>
+<p><strong>Done when</strong> the truck has left its door on time and every order on it has a goods issue.</p>
+
+<h2>SOP-10 Count the stock</h2>
+<table class="meta"><tr><th>When</th><td>Counts are due, or somebody found a bin taken or short</td></tr><tr><th>Screens</th><td><code>/SCWM/PI_CC_CREATE</code>, <code>/SCWM/PI_CREATE</code>, <code>/SCWM/PI_COUNT</code>, <code>/SCWM/PI_PROCESS</code></td></tr></table>
+<ol>
+  <li>In Create Cycle Counting Documents, tick the bins that are due and press <strong>Create + Save</strong>. A products are counted every 5 workdays, B every 20 and C every 60. Bins with a bin denial are on the list too.</li>
+  <li>In Create Physical Inventory Document, you can choose any bin. Tick <strong>Only blocked bins</strong> to see the ones that were reported during the week.</li>
+  <li>In Count Physical Inventory, look at each bin and enter the product and the number of cases. An empty bin is a count of 0. The system quantity is hidden on purpose.</li>
+  <li>Press <strong>Save Counts</strong>. If a gap is above 2% of the quantity or $100, the bin comes back for a second count.</li>
+  <li>In Process Physical Inventory, compare the book quantity with your count, tick the documents and press <strong>Post</strong>. This corrects the stock and lifts the blocks of the bin.</li>
+</ol>
+<p><strong>Done when</strong> no bin is due and no document is open.</p>
+
+<h2>SOP-11 Explain and post a gap</h2>
+<table class="meta"><tr><th>When</th><td>A count found a gap, or you used DIFW</td></tr><tr><th>Screen</th><td>Difference Analyzer <code>/SCWM/DIFF_ANALYZER</code></td></tr></table>
+<ol>
+  <li>Select a product. The screen lists each bin with its gap and the postings for that bin.</li>
+  <li>Compare the size of the gap with the postings and choose the cause for every bin. After DIFW the cause is already filled in.</li>
+  <li>Look at the net value. You can post up to $500 for a product yourself. Above that, write Dana one sentence that explains it.</li>
+  <li>Press <strong>Post Differences</strong>.</li>
+</ol>
+<p>A corrected number without its cause will be wrong again next week. If you don't see the cause, read the postings once more, and look at the other bins of the same product. On Thursday you can also ask Walt in the shift panel.</p>
+<p><strong>Done when</strong> the list of open differences is empty.</p>
+
+<div class="keep">
+<h2>SOP-12 Finish the week and hand it in</h2>
+<table class="meta"><tr><th>When</th><td>Friday, after the last shift report</td></tr><tr><th>Screen</th><td>Scorecard</td></tr></table>
+<ol>
+  <li>Before you end the shift on Friday, check the Warehouse Management Monitor <code>/SCWM/MON</code> for open tasks, and the dock for pallets.</li>
+  <li>Open the scorecard and read the parts below their maximum. Each one names what went wrong.</li>
+  <li>Choose <strong>Print or save as PDF</strong>. The page shows your name, the class number and the points.</li>
+  <li>To compare, play the week again with the same class number.</li>
+</ol>
+<p><strong>Done when</strong> you have saved the scorecard.</p>
+</div>
+
+<div class="keep">
+<h2>Checklist for every shift</h2>
+<ul>
+  <li>I read the memos.</li>
+  <li>Every trailer and truck has left, the trucks on time.</li>
+  <li>Every goods receipt and goods issue is posted.</li>
+  <li>No pallet stands on the dock.</li>
+  <li>Every quantity I entered is one that I counted.</li>
+  <li>Every exception code says what really happened.</li>
+  <li>On Thursday and Friday: nothing is open in the difference analyzer.</li>
+</ul>
+</div>
+
+<h2>Transaction codes</h2>
+<p>Type any of these into the search field. <code>/n</code> in front works too, as in SAP.</p>
+<table>
+  <thead><tr><th>Code</th><th>Screen</th><th>SOP</th></tr></thead>
+  <tr><td><code>/SCWM/PRDI</code></td><td>Maintain Inbound Delivery</td><td>03</td></tr>
+  <tr><td><code>/SCWM/TU</code></td><td>Process Transportation Unit</td><td>03, 09</td></tr>
+  <tr><td><code>/SCWM/UNLOAD</code></td><td>Unload</td><td>03</td></tr>
+  <tr><td><code>/SCWM/DCONS</code></td><td>Deconsolidation</td><td>04</td></tr>
+  <tr><td><code>/SCWM/TODLV_I</code></td><td>Putaway for Inbound Delivery</td><td>04</td></tr>
+  <tr><td><code>/SCWM/PRDO</code></td><td>Maintain Outbound Delivery Order</td><td>08, 09</td></tr>
+  <tr><td><code>/SCWM/WAVE</code></td><td>Wave Management</td><td>08</td></tr>
+  <tr><td><code>/SCWM/REPL</code></td><td>Schedule Replenishment</td><td>07</td></tr>
+  <tr><td><code>/SCWM/PACK</code></td><td>Work Center: Packing</td><td>09</td></tr>
+  <tr><td><code>/SCWM/LOAD</code></td><td>Load</td><td>09</td></tr>
+  <tr><td><code>/SCWM/PI_CC_CREATE</code></td><td>Create Cycle Counting Documents</td><td>10</td></tr>
+  <tr><td><code>/SCWM/PI_CREATE</code></td><td>Create Physical Inventory Document</td><td>10</td></tr>
+  <tr><td><code>/SCWM/PI_COUNT</code></td><td>Count Physical Inventory</td><td>10</td></tr>
+  <tr><td><code>/SCWM/PI_PROCESS</code></td><td>Process Physical Inventory</td><td>10</td></tr>
+  <tr><td><code>/SCWM/DIFF_ANALYZER</code></td><td>Difference Analyzer</td><td>11</td></tr>
+  <tr><td><code>/SCWM/RFUI</code></td><td>Log On to RF Environment</td><td>04, 05, 07, 08</td></tr>
+  <tr><td><code>/SCWM/TO_CONF</code></td><td>Confirm Warehouse Task</td><td>04, 05, 08</td></tr>
+  <tr><td><code>/SCWM/ADPROD</code></td><td>Move Product</td><td>06</td></tr>
+  <tr><td><code>/SCWM/LS03</code></td><td>Display Storage Bin</td><td>05</td></tr>
+  <tr><td><code>/SCWM/MON</code></td><td>Warehouse Management Monitor</td><td>12</td></tr>
+</table>
+<p>The codes are the ones SAP EWM uses. The real screens look different and hold many more fields. In SAP S/4HANA, some of this work can also be done in SAP Fiori apps, such as Change Inbound Deliveries, Run Outbound Process or Count Physical Inventory.</p>
+
+<h2>Numbers and short forms</h2>
+<table>
+  <tr><th>1010</th><td><strong>Putaway.</strong> From the dock to a bin</td></tr>
+  <tr><th>2010</th><td><strong>Stock removal.</strong> From a bin to packing or to the dock, for a customer order</td></tr>
+  <tr><th>3010</th><td><strong>Replenishment.</strong> From the high rack to a pick shelf</td></tr>
+  <tr><th>9999</th><td><strong>Supervisor.</strong> A move without a delivery, made with /SCWM/ADPROD and confirmed at once</td></tr>
+  <tr><th>F1</th><td><strong>In putaway.</strong> Received, but still on the dock. It can&#x27;t be sold yet</td></tr>
+  <tr><th>F2</th><td><strong>Warehouse.</strong> In its bin and free to sell</td></tr>
+  <tr><th>GR-ZONE</th><td><strong>Goods receipt zone.</strong> Where pallets wait after unloading</td></tr>
+  <tr><th>GI-ZONE</th><td><strong>Goods issue zone.</strong> Where pallets wait before loading</td></tr>
+  <tr><th>PACK</th><td><strong>Packing work center.</strong> Where loose cases are packed onto one pallet for each store</td></tr>
+  <tr><th>DI01 to DI04</th><td><strong>Inbound doors.</strong> For trailers from suppliers</td></tr>
+  <tr><th>DO05 to DO08</th><td><strong>Outbound doors.</strong> For trucks to customers</td></tr>
+  <tr><th>HU</th><td><strong>Handling unit.</strong> A pallet or box with its own number on a label</td></tr>
+  <tr><th>WT</th><td><strong>Warehouse task.</strong> The order to move one item from one bin to another</td></tr>
+  <tr><th>WO</th><td><strong>Warehouse order.</strong> A group of tasks for one person</td></tr>
+  <tr><th>WPT</th><td><strong>Warehouse process type.</strong> Says what kind of movement a task is, such as putaway</td></tr>
+  <tr><th>TU</th><td><strong>Transportation unit.</strong> A trailer or truck</td></tr>
+  <tr><th>PO</th><td><strong>Purchase order.</strong> What we ordered from the supplier</td></tr>
+  <tr><th>RF</th><td><strong>Radio frequency.</strong> The scanner and its small screens</td></tr>
+  <tr><th>CS</th><td><strong>Case.</strong> The unit that every quantity in the game is counted in</td></tr>
+  <tr><th>FIFO</th><td><strong>First in, first out.</strong> The oldest receipt leaves first. For goods without a date</td></tr>
+  <tr><th>FEFO</th><td><strong>First expired, first out.</strong> The lot that expires first leaves first. For goods with a date</td></tr>
+  <tr><th>SLED/BBD</th><td><strong>Shelf life expiration date or best before date.</strong> The date printed on the lot</td></tr>
+  <tr><th>OTIF</th><td><strong>On time and in full.</strong> The share of cases that arrive as promised</td></tr>
+  <tr><th>ABC</th><td><strong>Counting class.</strong> A products are counted every 5 workdays, B every 20 and C every 60</td></tr>
+</table>
+
+<p class="small">Educational simulation with fictional companies, people and data. The processes are modelled on SAP EWM. Hollis, its rules and all amounts are invented. Dock to Door is not affiliated with or endorsed by SAP SE. SAP is a trademark of SAP SE.</p>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dock to Door: quick start guide</title>
+<style>
+  @page { size: Letter; margin: 0.8in; }
+  body { font: 11pt/1.45 Inter, "Segoe UI", Arial, sans-serif; color: #1d2d3e; }
+  h1 { font-size: 22pt; margin: 0 0 2pt; }
+  h2 { font-size: 14pt; margin: 20pt 0 6pt; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 11pt 0 3pt; break-after: avoid; }
+  p, ul, ol { margin: 0 0 7pt; }
+  ul, ol { padding-left: 18pt; }
+  li { margin-bottom: 2.5pt; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 4pt 0 9pt; }
+  th, td { text-align: left; vertical-align: top; padding: 4pt 8pt 4pt 0; border-bottom: 0.75pt solid #bcc3ca; font-size: 10.5pt; line-height: 1.4; }
+  th { font-weight: 600; }
+  thead { display: table-header-group; }
+  tr, .keep, .note { break-inside: avoid; }
+  tbody th { white-space: nowrap; }
+  .fit td:nth-child(-n+2) { white-space: nowrap; }
+  code { font: 600 9.5pt ui-monospace, "DejaVu Sans Mono", Menlo, monospace; white-space: nowrap; }
+  .lead { color: #556b82; margin-bottom: 12pt; }
+  .meta { background: #f3f5f8; margin-bottom: 8pt; break-inside: avoid; break-after: avoid; }
+  .meta th { width: 58pt; padding-left: 8pt; }
+  .meta tr:last-child th, .meta tr:last-child td { border-bottom: 0; }
+  .note { border: 0.75pt solid #e76500; border-radius: 4pt; padding: 6pt 9pt; margin: 8pt 0 10pt; }
+  .toc { columns: 2; column-gap: 24pt; list-style: none; padding: 0; }
+  .toc li { display: flex; justify-content: space-between; border-bottom: 0.75pt dotted #bcc3ca; }
+  .small { font-size: 9.5pt; color: #556b82; border-top: 0.75pt solid #bcc3ca; padding-top: 6pt; margin-top: 16pt; }
+</style>
+</head>
+<body>
+<h1>Quick start guide</h1>
+<p class="lead">Dock to Door, a warehouse simulation. Ashir Mansuri, December 2026</p>
+
+<p>You are the new warehouse operations lead at Larkfield Supply, a hardware wholesaler in Kansas City. For one week, Monday to Friday, you receive trailers, ship trucks and count stock. The screens, steps and codes follow SAP Extended Warehouse Management (EWM), and you post every document yourself.</p>
+<p>The game keeps two records: what the system says, and what is really on the shelf. Your job is to keep them equal.</p>
+
+<h2>Before Monday</h2>
+<p>This takes roughly an hour if you do everything. You can stop at any point, because the browser remembers what you finished.</p>
+<ol>
+  <li>Open the game and choose <strong>Training and quiz</strong>. Read the six short lessons, then answer ten questions. You need eight right answers to start the week, and you can try as often as you like.</li>
+  <li>Do the <strong>Exercises</strong>. There are twelve, each on one process in a practice warehouse. If you have little time, do 1, 2, 6 and 12: receive, too few cases, ship and count.</li>
+  <li>If your teacher gave you a <strong>class number</strong>, type it on the start page. Everyone with the same number gets the same week.</li>
+  <li>Enter your name. It is printed on the scorecard. Then choose <strong>Start on Monday</strong>.</li>
+</ol>
+
+<h2>Find your way around</h2>
+<table>
+  <tr><th>Launchpad</th><td>One tile for each screen. A number on a tile shows how much work is waiting. New groups appear on the day you first need them.</td></tr>
+  <tr><th>Search</th><td>At the top. Type a word or a transaction code, such as <code>/SCWM/MON</code>.</td></tr>
+  <tr><th>Code lookup</th><td>The button beside the search. It explains every code, so keep it in mind when a scanner asks for an exception code.</td></tr>
+  <tr><th>Your shift</th><td>The panel on the right: the clock, the trucks and their departure times, your next steps or hints, and the button that ends the shift.</td></tr>
+  <tr><th>Message bar</th><td>At the bottom. It tells you if a posting worked. A red message changes nothing, so read it and try again.</td></tr>
+</table>
+<p>The clock moves only when you post something or wait for a trailer. Take as long as you like over a decision.</p>
+
+<h2>The week</h2>
+<table>
+  <thead><tr><th>Day</th><th>What you do</th><th>Help in the game</th></tr></thead>
+  <tr><td>Monday</td><td>Receive one trailer</td><td>Step by step</td></tr>
+  <tr><td>Tuesday</td><td>Receive three trailers when the rack is nearly full</td><td>Hints</td></tr>
+  <tr><td>Wednesday</td><td>Ship six orders on three trucks</td><td>Hints</td></tr>
+  <tr><td>Thursday</td><td>Count bins and explain every gap</td><td>Hints when you ask Walt</td></tr>
+  <tr><td>Friday</td><td>Receive and ship at the same time</td><td>None</td></tr>
+</table>
+<p>A shift runs from 06:00 to 14:00 on the game clock and takes roughly 10 to 15 minutes to play. Read the memos before you press start. They hold facts that no screen shows.</p>
+
+<h2>The scanner</h2>
+<p>Open <code>/SCWM/RFUI</code> and press Enter to log on. Then type the menu numbers, or click them.</p>
+<table>
+  <tr><th>03, 03, 01</th><td>Putaway by HU. Scan the pallet, scan the bin, type the cases you count, press Enter.</td></tr>
+  <tr><th>04, 01, 04</th><td>Picking by WO. Scan the warehouse order, scan the bin, type the cases you take, press Enter. Replenishment works the same way.</td></tr>
+</table>
+
+<h2>Four habits that keep your points</h2>
+<ol>
+  <li><strong>Count the pallet, not the label.</strong> Enter what is there, even when the system expects something else.</li>
+  <li><strong>Use the exception code that is true.</strong> It decides who pays and what the system does next.</li>
+  <li><strong>Send empty trailers away first,</strong> then put the pallets in their bins. The carrier charges for time at the door.</li>
+  <li><strong>Ship the truck that leaves first.</strong> Look at the departure times before you release a wave.</li>
+</ol>
+
+<h2>When something doesn't fit</h2>
+<table class="keep">
+  <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+  <tr><td>Fewer cases than on the label</td><td>The supplier sent too few: <code>DIFD</code>. They broke or got lost here: <code>DIFW</code></td></tr>
+  <tr><td>The bin already holds a pallet</td><td>Use another empty bin and <code>CHBD</code></td></tr>
+  <tr><td>The bin holds less than you must pick</td><td>Enter what you took and <code>BIDP</code></td></tr>
+  <tr><td>You can't take anything from the bin</td><td>Enter 0 and <code>BIDF</code></td></tr>
+  <tr><td>You need another lot than the one proposed</td><td>Scan the other bin and use <code>CHBA</code></td></tr>
+  <tr><td>"No empty bin found"</td><td>Put two part pallets of one product together with <code>/SCWM/ADPROD</code></td></tr>
+  <tr><td>The shift won't end</td><td>The message bar lists what is still open</td></tr>
+</table>
+
+<h2>Words you will meet on Monday</h2>
+<table>
+  <tr><th>Handling unit (HU)</th><td>A pallet or box with its own number on a label</td></tr>
+  <tr><th>Transportation unit (TU)</th><td>A trailer or truck</td></tr>
+  <tr><th>Goods receipt</th><td>The posting that books a delivery into stock</td></tr>
+  <tr><th>Warehouse task</th><td>The order to move goods from one bin to another</td></tr>
+  <tr><th>Warehouse order</th><td>A group of tasks for one person</td></tr>
+  <tr><th>Detention</th><td>What a carrier charges when its trailer waits too long at our door</td></tr>
+</table>
+<p>For the full procedure of each process, open the Standard Operating Procedures on the start page.</p>
+
+<p class="small">Educational simulation with fictional companies, people and data. The processes are modelled on SAP EWM. Dock to Door is not affiliated with or endorsed by SAP SE. SAP is a trademark of SAP SE.</p>
+</body>
+</html>

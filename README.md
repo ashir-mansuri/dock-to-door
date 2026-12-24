@@ -5,6 +5,7 @@ A warehouse simulation for business and supply chain students. You run the distr
 | Day | What happens |
 | --- | --- |
 | Training | Six short lessons and a quiz. Eight of ten correct answers start the week |
+| Exercises | Twelve single processes in a practice warehouse. Each step ticks when the right document is posted. They don't change the scored week |
 | Monday | Receive one trailer, step by step |
 | Tuesday | Three trailers and a rack that is nearly full |
 | Wednesday | Six customer orders on three trucks, each with a latest departure |
@@ -12,6 +13,8 @@ A warehouse simulation for business and supply chain students. You run the distr
 | Friday | Receive and ship at the same time, without help. Then the scorecard |
 
 The game keeps two records: what the system says and what is really on the shelf. If you confirm the wrong bin or quantity, the two drift apart, and the shift report tells you.
+
+Two PDF guides are linked on the start page: a [quick start guide](public/Dock-to-Door-Quick-Start.pdf) (3 pages) and the [Standard Operating Procedures](public/Dock-to-Door-SOPs.pdf) (11 pages, 12 procedures). A code lookup explains every transaction, exception code and short form. None of them gives away the answers to the week.
 
 Everyone who types the same class number gets the same week. Teachers can use `docs/instructor-guide.pdf`. It contains all answers, so don't share it with students.
 
@@ -33,7 +36,7 @@ You need Node.js 22.18 or later.
 npm ci --legacy-peer-deps
 npm run dev
 npm run lint   # style and type checks
-npm test       # plays 100 different weeks, plus random clicks and refusals
+npm test       # plays 100 different weeks and every exercise, plus random clicks and refusals
 ```
 
 ## Publish it
@@ -49,13 +52,13 @@ If the repository is public, students can find the instructor guide in `docs/`. 
 | `index.html`, `src/front/` | The front page: text, styles and script |
 | `play.html` | The page that loads the game |
 | `legal.html`, `404.html` | Privacy and terms, and the page for wrong addresses |
-| `public/` | The icon and the pictures on the front page |
+| `public/` | The icon, the pictures on the front page and the two PDF guides |
 | `src/engine/` | The rules. `index.ts` runs one action at a time, `setup.ts` creates the stock and hides the errors, `report.ts` holds the shift report and the score |
-| `src/data/` | Bins, products, trailers, orders, the story and the training |
+| `src/data/` | Bins, products, trailers, orders, the story, the training, the exercises and the code lookup |
 | `src/screens/` | The SAP screens |
-| `src/pages/` | Start page, training, memos, reports and scorecard |
+| `src/pages/` | Start page, training, exercises, code lookup, memos, reports and scorecard |
 | `test/` | A careful student who plays every shift, and the tests |
-| `docs/` | The instructor guide, as HTML and PDF |
+| `docs/` | The instructor guide, as HTML and PDF, and the HTML of the two student guides. To change a guide, edit the HTML, print it to PDF from the browser and replace the file in `public/` |
 | `tools/oxlint/anti-slop/` | Lint rules copied from another project, with their own licence |
 
 To change orders, trailers or departure times, edit `src/data/trailers.ts` and run the tests. They fail if a careful student can no longer score 100.

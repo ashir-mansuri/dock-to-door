@@ -1,5 +1,6 @@
 // The page before the game: continue, or start a new week.
 import { useState } from 'react';
+import { EXERCISES } from '../data/exercises.ts';
 import { STORY } from '../data/story.ts';
 import { clock } from '../engine/core.ts';
 import type { Game } from '../engine/types.ts';
@@ -10,7 +11,23 @@ export interface NewWeek {
   student: string;
 }
 
-export function StartPage({ saved, trained, onContinue, onNew, onTraining }: { saved: Game | null; trained: boolean; onContinue: () => void; onNew: (week: NewWeek) => void; onTraining: () => void }) {
+interface Props {
+  saved: Game | null;
+  trained: boolean;
+  exercised: number;
+  onContinue: () => void;
+  onNew: (week: NewWeek) => void;
+  onTraining: () => void;
+  onExercises: () => void;
+  onCodes: () => void;
+}
+
+const GUIDES = [
+  { file: 'Dock-to-Door-Quick-Start.pdf', name: 'Quick start guide (PDF)' },
+  { file: 'Dock-to-Door-SOPs.pdf', name: 'Standard operating procedures (PDF)' },
+];
+
+export function StartPage({ saved, trained, exercised, onContinue, onNew, onTraining, onExercises, onCodes }: Props) {
   const [sure, setSure] = useState(false);
   const [student, setStudent] = useState('');
   const [number, setNumber] = useState('');
@@ -37,7 +54,17 @@ export function StartPage({ saved, trained, onContinue, onNew, onTraining }: { s
           </p>
           <p className="mt-3 text-[15px] leading-relaxed text-ink-2">You work with the same steps, documents and transaction codes as SAP Extended Warehouse Management, and you post every document yourself. The week takes about 75 minutes.</p>
           <div className="mt-auto pt-6">
-            <Button onClick={onTraining}>{trained ? 'Read the training again' : 'Training and quiz'}</Button>
+            <h2 className="text-[16px] font-semibold">Learn before you start</h2>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <Button onClick={onTraining}>{trained ? 'Read the training again' : 'Training and quiz'}</Button>
+              <Button onClick={onExercises}>Exercises: {exercised} of {EXERCISES.length} done</Button>
+              <Button onClick={onCodes}>Code lookup</Button>
+            </div>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[14px]">
+              {GUIDES.map((x) => (
+                <li key={x.file}><a href={x.file} target="_blank" rel="noreferrer" className="font-semibold text-brand-ink underline-offset-2 hover:underline">{x.name}</a></li>
+              ))}
+            </ul>
           </div>
         </section>
         <section className="flex flex-col gap-3 rounded-card bg-surface p-6 shadow-card">

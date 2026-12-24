@@ -1,14 +1,14 @@
 {
   "name": "dock-to-door",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Warehouse simulation for business and supply chain students, modelled on SAP EWM processes",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint .",
-    "test": "node --experimental-strip-types --test test/week.test.ts"
+    "test": "node --experimental-strip-types --test test/week.test.ts test/exercises.test.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
